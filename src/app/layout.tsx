@@ -54,7 +54,9 @@ export const metadata: Metadata = {
 // ratings collected on other sites (Airbnb, Vrbo) in a business's own structured data.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "VacationRental",
+  // LodgingBusiness, not VacationRental: Google's VacationRental type requires exact coordinates
+  // and is meant for listing partners with a feed; we do not publish the exact location.
+  "@type": "LodgingBusiness",
   "@id": `${SITE.url}/#home`,
   name: SITE.name,
   url: SITE.url,
