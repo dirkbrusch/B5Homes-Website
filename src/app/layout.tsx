@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { MobileBookBar } from "@/components/mobile-book-bar";
 import { RevealObserver } from "@/components/reveal-observer";
 import { ClickTracker } from "@/components/click-tracker";
-import { SITE, BOOKING, RATINGS, COMBINED, FACTS, FAQ } from "@/data/property";
+import { SITE, BOOKING, RATINGS, COMBINED, FACTS, AMENITIES } from "@/data/property";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -50,9 +50,12 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.ico" },
 };
 
+// Ratings stay visible on the page, but are NOT marked up: Google's review-snippet rules forbid
+// ratings collected on other sites (Airbnb, Vrbo) in a business's own structured data.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "VacationRental",
+  "@id": `${SITE.url}/#home`,
   name: SITE.name,
   url: SITE.url,
   description: "3-bedroom, 2-bath vacation home with a screened porch on a quiet cul-de-sac in Greenville, South Carolina.",
@@ -66,14 +69,20 @@ const jsonLd = {
   },
   checkinTime: "16:00",
   checkoutTime: "10:00",
-  aggregateRating: { "@type": "AggregateRating", ratingValue: COMBINED.average, bestRating: "5", reviewCount: COMBINED.reviews },
+  petsAllowed: false,
+  amenityFeature: AMENITIES.flatMap((g) => g.items).map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+  email: SITE.email,
   sameAs: [BOOKING.airbnb, BOOKING.vrbo],
 };
 
-const faqLd = {
+// Tells Google which name to show for the site in search results.
+const siteLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  name: SITE.name,
+  alternateName: ["B5 Home", "B5 Homes"],
+  url: `${SITE.url}/`,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -81,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${fraunces.variable} ${instrument.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">

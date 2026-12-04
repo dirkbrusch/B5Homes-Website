@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Minus, Plus, RefreshCw } from "lucide-react";
 import { airbnbLink, vrboLink, FACTS } from "@/data/property";
 
@@ -92,9 +92,11 @@ function MonthGrid({
 
 // The calendar depends on today's date. The static HTML is built on another day,
 // so it is drawn only in the browser (otherwise React reports a hydration mismatch, #418).
+const noopSubscribe = () => () => {};
+
 export function AvailabilityCalendar() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // false while prerendering and during hydration, true in the browser afterwards
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   if (!mounted) {
     return (
       <div className="card overflow-hidden" aria-busy="true">

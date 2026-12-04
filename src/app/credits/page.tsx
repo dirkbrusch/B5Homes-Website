@@ -4,7 +4,8 @@ import credits from "@/data/credits.json";
 export const metadata: Metadata = {
   title: "Photo Credits",
   description: "Credits and licenses for area photos used on this website.",
-  robots: { index: false },
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/credits" },
 };
 
 type C = { title: string; author: string; license: string; source: string };

@@ -1,4 +1,4 @@
-import { SITE, BOOKING, FACTS, RATINGS, COMBINED, AMENITIES, FAQ, HOST, PRICE_TEASER, PRICES_CHECKED, CANCELLATION } from "@/data/property";
+import { SITE, BOOKING, FACTS, RATINGS, COMBINED, AMENITIES, FAQ, HOST, PRICE_TEASER, PRICES_CHECKED, CANCELLATION, HOUSE_RULES } from "@/data/property";
 import { NAV } from "@/data/nav";
 
 // Wird beim Build aus src/data/property.ts erzeugt (eine Quelle der Wahrheit) –
@@ -24,6 +24,11 @@ export function GET() {
     `- Check-in: ${FACTS.checkIn} · Check-out: ${FACTS.checkOut}`,
     `- Location: Greenville, SC 29607`,
     `- Distances: Woodruff Road ${FACTS.toWoodruff}, downtown Greenville ${FACTS.toDowntown}, GSP airport ${FACTS.toAirport}`,
+    "",
+    "## House rules",
+    "",
+    `- Up to ${FACTS.guests} guests`,
+    ...HOUSE_RULES.map((r) => `- ${r}`),
     "",
     `## Ratings (as shown on the platforms, ${SITE.ratingsCheckedOn})`,
     "",

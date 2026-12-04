@@ -336,6 +336,9 @@ export const REVIEW_FILTERS: { id: ReviewTag | "all"; label: string }[] = [
   { id: "returning", label: "Coming back" },
 ];
 
+/** House rules as listed on the Airbnb listing (checked 4 Dec 2026). */
+export const HOUSE_RULES = ["Quiet hours 10 PM – 7 AM", "No pets", "No smoking, vaping or e-cigarettes", "No parties or events"];
+
 export const AMENITIES = [
   { group: "Living", items: ["Screened porch with lounge sofas & dining table", "String lights & ceiling fans on the porch", "Large sectional sofa & smart TV with Netflix, Hulu and Disney+ access", "Electric fireplace", "Indoor dining table"] },
   { group: "Kitchen", items: ["Stainless steel appliances", "Kitchen island", "Keurig coffee station", "Full cookware, dishware & spices", "Dishwasher"] },

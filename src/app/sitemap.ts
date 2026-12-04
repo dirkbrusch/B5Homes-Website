@@ -14,11 +14,14 @@ const PAGES: { path: string; priority: number; freq: "weekly" | "monthly" | "yea
   { path: "/contact", priority: 0.5, freq: "yearly" },
 ];
 
+// Date of the last real content change. Do NOT use the build time: the site rebuilds every
+// 6 hours for the calendar, and a lastmod that always changes teaches Google to ignore it.
+const CONTENT_UPDATED = "2026-12-04";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const built = new Date();
   return PAGES.map((p) => ({
     url: `${SITE.url}${p.path === "/" ? "/" : p.path}`,
-    lastModified: built,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: p.freq,
     priority: p.priority,
   }));
