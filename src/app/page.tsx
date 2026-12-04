@@ -361,7 +361,7 @@ export default function Home() {
                 <li className="flex items-center gap-3"><Clock className="h-4 w-4 text-[var(--brick)]" aria-hidden /> On Airbnb: responds {HOST.responseTime}, 100% response rate</li>
                 <li className="flex items-center gap-3"><MessageCircle className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Communication rated 5.0 / 5</li>
                 <li className="flex items-center gap-3"><Coffee className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Local guidebook with our favorite spots</li>
-                <li className="flex items-center gap-3"><Trees className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Quiet hours 10 PM – 8 AM</li>
+                <li className="flex items-center gap-3"><Trees className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Quiet hours 10 PM – 7 AM</li>
               </ul>
               <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Longer stay at B5 Home")}`} className="link-arrow mt-5 text-sm">
                 Staying a month or more? Email us; we set it up on Airbnb or Vrbo

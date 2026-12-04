@@ -90,10 +90,10 @@ export default function Book() {
           <p className="eyebrow reveal mx-auto flex w-fit">Good to know</p>
           <h2 className="h2 reveal mt-4 text-center">House rules & FAQ</h2>
           <ul className="reveal mt-10 grid gap-3 text-[0.97rem] sm:grid-cols-2">
-            {[`Check-in from ${FACTS.checkIn}`, `Check-out by ${FACTS.checkOut}`, `Up to ${FACTS.guests} guests`, "Quiet hours 10 PM – 8 AM"].map((r) => (
+            {[`Check-in from ${FACTS.checkIn}`, `Check-out by ${FACTS.checkOut}`, `Up to ${FACTS.guests} guests`, "Quiet hours 10 PM – 7 AM", "No pets", "No smoking, vaping or e-cigarettes", "No parties or events"].map((r) => (
               <li key={r} className="card px-5 py-3">{r}</li>
             ))}
-            <li className="card px-5 py-3 sm:col-span-2">Signed rental agreement, ID check and deposit or $50 waiver after booking (local rules)</li>
+            <li className="card px-5 py-3">Signed rental agreement, ID check and deposit or $50 waiver after booking (local rules)</li>
           </ul>
           <div className="reveal mt-12">
             <Faq />
