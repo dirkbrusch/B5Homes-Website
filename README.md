@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# B5 Home Greenville – Website (Relaunch November 2026)
 
-## Getting Started
+Statische Next.js-Website (Export nach `out/`) für die Vermietung des Hauses in Greenville, SC.
+Buchung läuft über Airbnb und Vrbo; die Website übergibt die gewählten Daten an die Plattform.
 
-First, run the development server:
+## Lokal ansehen
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+npm install
+npm run build      # erzeugt out/ (ruft vorher die Kalender-Synchronisation auf)
+npm run preview    # zeigt out/ unter http://localhost:3100 – genau wie später auf GitHub Pages
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Für die Entwicklung: `npm run dev` (Port 3000). Hinweis: Im OneDrive-Ordner erkennt der Dev-Server
+Änderungen nicht immer zuverlässig – im Zweifel neu starten bzw. `npm run build` + `npm run preview`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Seiten
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Pfad | Inhalt |
+|---|---|
+| `/` | Landingpage: Hero, Bewertungs-Laufband, Fakten, Bild-Karussell (7 Bilder), Story, Bewertungen (Airbnb + Vrbo), Bewertungswand mit Filtern, Video-Tour, Lage, Preise & Kalender, FAQ |
+| `/the-house` | Alle 24 Fotos mit Raum-Filter und Vollbild, Video, Schlafzimmer, Ausstattung |
+| `/neighborhood` | Woodruff Road: Korridor-Grafik, Supermärkte, Restaurants, Einkaufszentren, Freizeit (Google-Bewertungen) |
+| `/greenville` | Greenville + Veranstaltungskalender 2027 (bestätigt / jährlich), „Check these dates“ springt in den Kalender |
+| `/things-to-do` | Aktivitäten & Tagesausflüge mit Fahrzeiten |
+| `/book` | Kalender, Preisbeispiele, Storno, Kaution, Hausregeln, FAQ |
+| `/contact`, `/credits` | Kontakt, Bildnachweise |
+| `/gallery`, `/booking`, `/about-greenville`, `/about` | Weiterleitungen der alten Adressen |
 
-## Learn More
+## Kalender-Synchronisation (einmalig einrichten)
 
-To learn more about Next.js, take a look at the following resources:
+1. iCal-Export-Links holen:
+   - **Airbnb:** Inserat → Verfügbarkeit → „Kalender verbinden“ → „Kalender exportieren“ → Link kopieren
+   - **Vrbo:** Kalender → „Importieren/Exportieren“ → „Kalender exportieren“ → Link kopieren
+2. **Lokal:** Datei `calendar-sources.json` im Projektordner anlegen (wird nicht ins Git übernommen):
+   ```json
+   { "Airbnb": "https://www.airbnb.com/calendar/ical/....ics?s=...", "Vrbo": "https://www.vrbo.com/icalendar/....ics" }
+   ```
+   Dann `$env:NODE_OPTIONS="--use-system-ca"; npm run sync-calendar` (Firmen-Proxy) – schreibt `public/data/availability.json` (nur belegte Zeiträume, keine Links).
+3. **Live (GitHub Pages):** Die Links als Repository-Secrets `AIRBNB_ICAL_URL` und `VRBO_ICAL_URL` hinterlegen;
+   der Build ruft die Synchronisation automatisch auf. Für regelmäßige Aktualisierung den Workflow per Zeitplan
+   (z. B. alle 6 Stunden) laufen lassen – wird beim Deploy eingerichtet.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Solange keine Links hinterlegt sind, zeigt der Kalender alle Tage wählbar und weist darauf hin, dass die
+Plattform die Verfügbarkeit im nächsten Schritt bestätigt.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Inhalte pflegen (eine Quelle der Wahrheit)
 
-## Deploy on Vercel
+| Was | Datei |
+|---|---|
+| Bewertungen, Kennzahlen, Zitate, Preise, FAQ, Ausstattung | `src/data/property.ts` |
+| Fotos (Reihenfolge, Bildunterschriften, Karussell-Auswahl) | `src/data/photos.ts` + `public/images/house/` |
+| Woodruff Road, Events 2027, Aktivitäten | `src/data/area.ts` |
+| Bildnachweise der Umgebungsfotos | `src/data/credits.json` (erzeugt von `scripts/fetch-area-images.mjs`) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Stand aller Zahlen: 20.11.2026 (Airbnb 4,87 / 105 · Vrbo 9,8 / 121 · Google-Bewertungen · Vrbo-Preisbeispiele).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Prüf-Werkzeuge
+
+- `node scripts/snapshots.mjs http://localhost:3100 <ordner>` – Ganzseiten-Screenshots Desktop + Mobil (nutzt lokales Chrome)
+- `node scripts/slice-snapshots.mjs <ordner>` – zerlegt sie in lesbare Abschnitte

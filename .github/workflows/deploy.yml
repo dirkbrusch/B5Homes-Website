@@ -3,6 +3,10 @@ name: Build and Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # refresh the availability calendar from Airbnb/Vrbo every 6 hours
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
 
 # Allow GitHub Actions to deploy to Pages
 permissions:
@@ -25,14 +29,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build static export
+      - name: Build static export (syncs the calendar first)
         run: npm run build
+        env:
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+          VRBO_ICAL_URL: ${{ secrets.VRBO_ICAL_URL }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

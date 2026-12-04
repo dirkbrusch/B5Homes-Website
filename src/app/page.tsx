@@ -1,801 +1,408 @@
-import Image from "next/image";
-import {
-  TreePine,
-  MapPin,
-  Star,
-  Wifi,
-  Car,
-  UtensilsCrossed,
-  ArrowRight,
-  Quote,
-  Sparkles,
-  Shield,
-  Clock,
-  BedDouble,
-  Bath,
-  MessageSquare,
-  Navigation,
-  Mountain,
-  Plane,
-  Bike,
-  Footprints,
-  ExternalLink,
-  Award,
-  TrendingUp,
-  Heart,
-} from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { LinkButton } from "@/components/link-button";
+import Link from "@/components/link";
+import { ArrowRight, BedDouble, Bath, Users, Wifi, KeyRound, Car, Coffee, Trees, MapPin, Clock, MessageCircle } from "lucide-react";
+import { PhotoCarousel } from "@/components/photo-carousel";
+import { QuoteRotator } from "@/components/quote-rotator";
+import { ReviewWall } from "@/components/review-wall";
+import { VideoTour } from "@/components/video-tour";
+import { AvailabilityCalendar } from "@/components/availability-calendar";
+import { PlatformCard } from "@/components/rating-blocks";
+import { Faq } from "@/components/faq";
+import { CAROUSEL, PHOTOS, GALLERY, img } from "@/data/photos";
+import { RATINGS, COMBINED, REVIEWS, BOOKING, FACTS, HOST, SITE } from "@/data/property";
+import { PriceInfo } from "@/components/price-info";
+import { responsive } from "@/lib/utils";
 
-function AirbnbLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 448 512" className={className} fill="currentColor">
-      <path d="M224 373.1c-25.2-31.7-40.1-59.4-45-83.2-22.6-88 112.6-88 90.1 0-5.5 24.3-20.3 51.9-45.1 83.2zm138.2 73.2c-42.1 18.3-83.7-10.9-119.3-50.5 103.9-130.1 46.1-200.5-.1-200.5-46.1 0-103.9 70.4-.1 200.5-35.5 39.6-77.2 68.7-119.2 50.5-52.6-22.7-40.4-108.6 0-199.7C178.9 33.5 243.2 0 295.6 0c52.3 0 116.6 33.5 171.9 196.6 40.5 91.1 52.7 177 .1 199.7z" />
-    </svg>
-  );
-}
+const featured = REVIEWS.filter((r) => r.featured);
 
-function VrboLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor">
-      <path d="M2.5 4.5L5.5 16h1.2l2.3-8.5L11.3 16h1.2l3-11.5h-1.8l-2 8.2L9.5 4.5H8.3L6.1 12.7l-2-8.2H2.5zm12 0L17.5 16h1.2l3-11.5h-1.8l-2 8.2-2.2-8.2h-1.2z" />
-    </svg>
-  );
-}
-
-const features = [
-  {
-    icon: TreePine,
-    title: "Private Forest",
-    description:
-      "35,000 sq ft of lush woodland surrounds your private retreat, with birdsong and towering oaks.",
-  },
-  {
-    icon: MapPin,
-    title: "Prime Location",
-    description:
-      "Just 15 minutes from downtown Greenville's award-winning Main Street and Falls Park.",
-  },
-  {
-    icon: Wifi,
-    title: "Modern Amenities",
-    description:
-      "High-speed Wi-Fi, fully equipped kitchen, smart TV, and premium bedding throughout.",
-  },
-  {
-    icon: Car,
-    title: "Easy Access",
-    description:
-      "Free parking, close to GSP Airport, Falls Park, and the Swamp Rabbit Trail.",
-  },
-  {
-    icon: UtensilsCrossed,
-    title: "Fully Equipped",
-    description:
-      "Everything you need for a perfect stay — from a gourmet kitchen to in-unit laundry.",
-  },
-  {
-    icon: Star,
-    title: "5-Star Experience",
-    description:
-      "Consistently top-rated for comfort, cleanliness, and thoughtful personal touches.",
-  },
+const SNIPPETS = [
+  "“…that porch is a little slice of heaven!!”",
+  "“…the feeling of being in a cabin in the woods.”",
+  "“We spent all our time out there.”",
+  "“We actually didn't want to leave!”",
+  "“We heard owls calling each other…”",
+  "“…it was worth every penny!”",
 ];
 
-const airbnbReviews = [
-  {
-    name: "Audrey",
-    location: "Scottsdale, AZ",
-    date: "December 2025",
-    rating: 5,
-    excerpt:
-      "Loved the two-week stay in this safe, peaceful area. The beautiful back porch was a highlight.",
-  },
-  {
-    name: "Rachael & Guy",
-    location: "Camden, ME",
-    date: "November 2025",
-    rating: 5,
-    excerpt:
-      "Great location near shops and restaurants with clear instructions and a proactive host.",
-  },
-  {
-    name: "Amanda",
-    location: "Greenville, SC",
-    date: "August 2025",
-    rating: 5,
-    excerpt:
-      "Clean house with a sweet screened porch, perfect for an extended stay.",
-  },
+const QUICK = [
+  { icon: BedDouble, label: "3 bedrooms", sub: FACTS.beds },
+  { icon: Bath, label: "2 full baths", sub: "tub + walk-in shower" },
+  { icon: Users, label: "Sleeps 6", sub: "single-level home" },
+  { icon: Wifi, label: "Work-ready", sub: "100+ Mbps Wi-Fi · desk & monitor", href: "#work" },
+  { icon: KeyRound, label: "Self check-in", sub: `from ${FACTS.checkIn}` },
+  { icon: Car, label: "Free parking", sub: "driveway for 2 cars + street" },
 ];
 
-const vrboReviews = [
-  {
-    name: "Gina R.",
-    location: "Greenville Area",
-    date: "August 2025",
-    rating: 10,
-    excerpt:
-      "Great location, easy to find. House was clean, nicely appointed and a very comfortable place to land. I'd definitely rent this home again.",
-  },
-  {
-    name: "Troy H.",
-    location: "Verified Traveler",
-    date: "May 2025",
-    rating: 10,
-    excerpt:
-      "Loved the home and area. Great home for our stay.",
-  },
-  {
-    name: "Mary S.",
-    location: "Verified Traveler",
-    date: "May 2025",
-    rating: 10,
-    excerpt:
-      "Enjoyed our stay. Quiet and peaceful — exactly what we were looking for.",
-  },
+const NEAR = [
+  { place: "Woodruff Road", time: "2 min" },
+  { place: "Groceries & restaurants (Trader Joe's, Costco, Publix and more)", time: "5–8 min" },
+  { place: "Patewood Medical Campus & Pelham Road offices", time: "about 10 min" },
+  { place: "GSP International Airport", time: "12–15 min" },
+  { place: "Downtown Main Street & Falls Park", time: "15 min" },
+  { place: "Paris Mountain State Park", time: "25 min" },
+  { place: "Blue Ridge foothills (Caesars Head)", time: "50 min" },
 ];
 
-const stats = [
-  { value: "4.86", label: "Airbnb Rating", icon: Star },
-  { value: "9.8", label: "VRBO Rating", icon: Star },
-  { value: "207+", label: "Total Reviews", icon: MessageSquare },
-  { value: "Super", label: "Host Status", icon: Shield },
-];
-
-const nearbyPlaces = [
-  { name: "Falls Park & Liberty Bridge", distance: "15 min drive", icon: Footprints },
-  { name: "Swamp Rabbit Trail", distance: "10 min drive", icon: Bike },
-  { name: "Downtown Main Street", distance: "15 min drive", icon: Navigation },
-  { name: "GSP Airport", distance: "25 min drive", icon: Plane },
-  { name: "Paris Mountain State Park", distance: "20 min drive", icon: TreePine },
-  { name: "Blue Ridge Mountains", distance: "45 min drive", icon: Mountain },
-];
-
-export default function HomePage() {
+export default function Home() {
   return (
     <>
-      {/* Hero Section with Background Image */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero/front-view.webp"
-            alt="B5 Homes — charming brick home surrounded by lush green trees"
-            fill
-            className="object-cover object-center"
-            priority
-            quality={90}
-          />
-          {/* Stronger overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
-        </div>
+      {/* ── HERO ─────────────────────────────────────────── */}
+      <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[var(--forest)] text-white">
+        <img
+          {...responsive("/images/house/hero-porch-2025.webp")}
+          alt="The screened porch: lounge sofas, dining table, string lights and woods on every side"
+          className="hero-zoom absolute inset-0 -z-10 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,26,20,.4)_0%,rgba(15,26,20,0)_30%,rgba(15,26,20,.25)_65%,rgba(15,26,20,.8)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(12,22,16,.72)_0%,rgba(12,22,16,.38)_45%,rgba(12,22,16,0)_70%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,22,16,0)_15%,rgba(12,22,16,.72)_45%,rgba(12,22,16,.9)_100%)] sm:hidden" />
 
-        <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-32 lg:px-8 lg:pt-36 lg:pb-40">
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Badge */}
-            <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-5 py-2 text-sm backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              <span className="font-sans font-medium text-white">
-                Premium Vacation Rental in Greenville, SC
-              </span>
-            </div>
-
-            <h1 className="animate-fade-up animation-delay-100 mt-8 font-serif text-5xl font-bold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl text-balance">
-              <span className="text-white drop-shadow-lg">Your Private</span>
-              <br />
-              <span className="text-amber-200 drop-shadow-lg">
-                Forest Retreat
-              </span>
+        <div className="wrap grid w-full gap-10 pb-10 pt-28 md:pb-14 lg:grid-cols-[1.75fr_1fr] lg:items-end">
+          <div>
+            <p className="eyebrow rise !text-white/90 [text-shadow:0_1px_2px_rgba(0,0,0,.5)]">Greenville, South Carolina</p>
+            <h1 className="display rise d1 mt-5 text-[clamp(2.4rem,min(4.5vw,9vh),4.6rem)] leading-[1.04]">
+              The porch <br />guests <em>write home</em>&nbsp;about.
             </h1>
-
-            <p className="animate-fade-up animation-delay-200 mt-8 font-sans text-lg leading-relaxed text-white/90 sm:text-xl max-w-2xl mx-auto drop-shadow-md">
-              A beautifully appointed home nestled in a private forest,
-              just minutes from downtown Greenville. Comfort, nature,
-              and warm hospitality await you.
+            <p className="rise d2 mt-5 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
+              A quiet three-bedroom home with a screened porch among the trees, fifteen minutes from downtown Greenville.
             </p>
-
-            <div className="animate-fade-up animation-delay-300 mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <LinkButton
-                href="/booking"
-                size="lg"
-                className="cursor-pointer bg-white text-foreground hover:bg-white/90 hover:shadow-lg px-8 rounded-xl transition-all duration-300 font-sans font-semibold"
-              >
-                Book Your Stay
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </LinkButton>
-              <LinkButton
-                href="/gallery"
-                variant="outline"
-                size="lg"
-                className="cursor-pointer px-8 rounded-xl border-2 border-white text-white bg-white/10 backdrop-blur-sm hover:bg-white/25 transition-all duration-300 font-sans font-semibold"
-              >
-                Explore the Property
-              </LinkButton>
+            <div className="rise d3 mt-8 flex flex-wrap gap-3">
+              <Link href="/book" className="btn btn-primary">
+                Check availability <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href="#tour" className="btn btn-ghost-light">
+                Watch the 72-second tour
+              </a>
+            </div>
+            <p className="rise d3 mt-5 max-w-xl text-[0.95rem] text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)] max-sm:hidden">
+              <span className="mr-2 inline-block rounded-full bg-white/95 px-3 py-1 font-semibold text-ink [text-shadow:none]">About $187–$214 a night</span>
+              for 2–3 nights, all fees included · two weeks about $123 a night · you book and pay on Airbnb or Vrbo.{" "}
+              <a href="#work" className="font-semibold underline decoration-[var(--honey)] underline-offset-4">Here for work?</a>
+            </p>
+            <p className="rise d3 mt-4 text-sm text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)] sm:hidden">About $187–$214 a night for 2–3 nights, all fees included · two weeks about $123 a night · book on Airbnb or Vrbo · <a href="#work" className="font-semibold underline decoration-[var(--honey)] underline-offset-4">Here for work?</a></p>
+            <div className="rise d4 mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+              <a href={BOOKING.airbnbReviews} target="_blank" rel="noopener" className="flex items-center gap-3 no-underline">
+                <span className="display text-3xl">{RATINGS.airbnb.score}</span>
+                <span className="leading-tight text-white/80">
+                  <span className="stars on-dark" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                  <br />
+                  Airbnb · {RATINGS.airbnb.count} reviews · Superhost
+                </span>
+              </a>
+              <span className="hidden h-10 w-px bg-white/25 sm:block" />
+              <a href={BOOKING.vrboReviews} target="_blank" rel="noopener" className="flex items-center gap-3 no-underline">
+                <span className="display text-3xl">{RATINGS.vrbo.score}</span>
+                <span className="leading-tight text-white/80">
+                  <span className="font-semibold text-white">out of 10 · Top 10% in the area</span>
+                  <br />
+                  Vrbo · {RATINGS.vrbo.count} verified reviews
+                </span>
+              </a>
             </div>
           </div>
 
-          {/* Stats bar */}
-          <div className="animate-fade-up animation-delay-500 mt-20 mx-auto max-w-3xl">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex flex-col items-center gap-2 rounded-2xl border border-white/20 bg-white/15 p-5 backdrop-blur-md"
-                >
-                  <stat.icon className="h-5 w-5 text-amber-300" />
-                  <span className="font-serif text-2xl font-bold text-white">
-                    {stat.value}
-                  </span>
-                  <span className="font-sans text-[11px] font-medium uppercase tracking-wider text-white/70 text-center">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
+          <div className="rise d5 hidden justify-self-end lg:block">
+            <div className="w-[380px] rounded-[20px] bg-[rgba(251,248,241,.96)] p-6 text-ink shadow-[var(--shadow-lift)]">
+              <QuoteRotator reviews={featured} />
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Scroll indicator */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-fade-in animation-delay-600">
-          <div className="flex flex-col items-center gap-2">
-            <span className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
-              Scroll
+      {/* ── SNIPPET MARQUEE ─────────────────────────────── */}
+      <div className="marquee overflow-hidden border-b border-[var(--line)] bg-[var(--cream)] py-5" aria-label="What guests say">
+        <div className="marquee-track">
+          {[...SNIPPETS, ...SNIPPETS].map((s, k) => (
+            <span key={k} className="display flex items-center whitespace-nowrap px-8 text-xl italic text-[var(--forest)] md:text-2xl" aria-hidden={k >= SNIPPETS.length}>
+              {s}
+              <span className="ml-16 text-[var(--honey)]">✦</span>
             </span>
-            <div className="h-10 w-px bg-gradient-to-b from-white/40 to-transparent" />
-          </div>
+          ))}
         </div>
-      </section>
+      </div>
 
-      {/* Features Section */}
-      <section className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm">
-              The Experience
-            </p>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              Why Choose B5 Homes
-            </h2>
-            <p className="mt-5 font-sans text-muted-foreground leading-relaxed">
-              Every detail curated for your perfect Greenville getaway
-            </p>
-          </div>
-          <div className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <Card
-                key={feature.title}
-                className="group relative overflow-hidden border border-border/50 bg-card transition-all duration-500 hover:shadow-xl hover:shadow-nature/5 hover:-translate-y-1"
-              >
-                <CardContent className="relative p-8">
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-nature/8 transition-colors duration-300 group-hover:bg-nature/15">
-                    <feature.icon className="h-5 w-5 text-nature" />
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-3 font-sans text-sm leading-relaxed text-muted-foreground">
-                    {feature.description}
-                  </p>
-                </CardContent>
-                <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-nature/3 transition-transform duration-500 group-hover:scale-150" />
-              </Card>
+      {/* ── QUICK FACTS ─────────────────────────────────── */}
+      <section className="section-tight">
+        <div className="wrap">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-6">
+            {QUICK.map((q) => (
+              <li key={q.label} className="reveal">
+                <q.icon className="h-6 w-6 text-[var(--brick)]" aria-hidden strokeWidth={1.6} />
+                <p className="mt-3 font-semibold">{"href" in q && q.href ? <a href={q.href} className="underline decoration-[var(--honey)] decoration-2 underline-offset-4">{q.label}</a> : q.label}</p>
+                <p className="text-sm text-[var(--muted)]">{q.sub}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Video Tour */}
-      <section className="border-y border-border/50 bg-gradient-to-b from-muted/30 via-muted/10 to-transparent py-24 lg:py-32">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm">
-              Virtual Tour
-            </p>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              See It for Yourself
-            </h2>
-            <p className="mt-5 font-sans text-muted-foreground leading-relaxed">
-              Take a tour of our property and the surrounding neighborhood
-            </p>
-          </div>
-          <div className="mt-12 overflow-hidden rounded-3xl shadow-2xl">
-            <video
-              className="w-full aspect-video"
-              controls
-              preload="metadata"
-              poster="/images/interior/porch.webp"
-            >
-              <source src="/videos/property-tour.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
-
-      {/* Property Highlight with Real Images */}
-      <section className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="grid items-center gap-16 lg:grid-cols-2">
-            <div>
-              <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm">
-                The Property
-              </p>
-              <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-                A Home Away
-                <br />
-                From Home
+      {/* ── CAROUSEL ─────────────────────────────────────── */}
+      <section className="pb-[clamp(72px,10vw,140px)]" id="photos">
+        <div className="wrap">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="reveal max-w-2xl">
+              <p className="eyebrow">Take a look around</p>
+              <h2 className="h2 mt-4">
+                Start on the porch. <em>Then step inside.</em>
               </h2>
-              <div className="mt-6 space-y-4 font-sans text-muted-foreground leading-relaxed">
-                <p>
-                  Imagine waking up to the soft sound of birds singing outside your
-                  window. You step onto the screened porch with a warm cup of coffee
-                  and look out at towering oak trees all around you. The morning air
-                  is cool and fresh. This is what it feels like to stay at B5 Homes.
-                </p>
-                <p>
-                  Our home sits on 35,000 square feet of private forest land in a
-                  quiet, safe neighborhood. You will feel like you are deep in the
-                  woods, but you are only 15 minutes from the heart of downtown
-                  Greenville. That means you can enjoy the best of both worlds —
-                  peaceful nature during the day and great restaurants, shops, and
-                  live music at night.
-                </p>
-                <p>
-                  The screened porch is the favorite spot for most of our guests.
-                  It is the perfect place to relax with a book, share a meal with
-                  your family, or simply watch the fireflies on a warm evening.
-                  Inside, you will find a clean, comfortable home with everything
-                  you need. The kitchen is fully stocked so you can cook your
-                  favorite meals. The beds have premium linens so you sleep well
-                  every night. And the living room is cozy and welcoming, with a
-                  fireplace and plenty of room for the whole family.
-                </p>
-                <p>
-                  Whether you are visiting Greenville for a weekend getaway, a
-                  family vacation, or an extended stay, B5 Homes is the kind of
-                  place that makes you feel right at home from the moment you
-                  walk in.
-                </p>
-              </div>
-              <ul className="mt-10 space-y-4">
-                {[
-                  "3 spacious bedrooms with soft, premium bedding for a great night's sleep",
-                  "2 full bathrooms, clean and beautifully appointed with fresh towels",
-                  "Fully equipped kitchen with everything you need to cook and enjoy meals",
-                  "Screened porch surrounded by forest — the perfect spot to unwind",
-                  "Free parking, high-speed Wi-Fi, and washer/dryer for your convenience",
-                ].map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-4 font-sans text-sm"
-                  >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-nature/10">
-                      <span className="h-1.5 w-1.5 rounded-full bg-nature" />
-                    </span>
-                    <span className="text-muted-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <LinkButton
-                href="/gallery"
-                className="mt-10 cursor-pointer bg-warm text-white hover:bg-warm/90 rounded-xl transition-all duration-300 hover:shadow-lg font-sans"
-              >
-                Explore the Property
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </LinkButton>
             </div>
-            <div className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
-                <Image
-                  src="/images/interior/porch-full.webp"
-                  alt="Screened porch with comfortable seating and forest views"
-                  fill
-                  className="object-cover"
-                />
+            <Link href="/the-house" className="link-arrow reveal">
+              See all {GALLERY.length} photos <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="reveal">
+            <PhotoCarousel photos={CAROUSEL} />
+          </div>
+        </div>
+      </section>
+
+      {/* ── STORY ────────────────────────────────────────── */}
+      <section className="section bg-[var(--cream)]">
+        <div className="wrap grid items-center gap-14 lg:grid-cols-2">
+          <div className="reveal relative order-2 lg:order-1">
+            <div className="grid grid-cols-5 gap-4">
+              <img src={img(PHOTOS[1], 800)} alt="Living room with large sectional sofa" className="col-span-5 aspect-[4/3] w-full rounded-[18px] object-cover shadow-[var(--shadow-soft)] sm:col-span-3 sm:aspect-[4/5]" loading="lazy" />
+              <div className="hidden flex-col gap-4 sm:col-span-2 sm:flex">
+                <img src={img(PHOTOS[17], 800)} alt="French doors open from the living room onto the screened porch" className="aspect-[3/4] w-full rounded-[18px] object-cover shadow-[var(--shadow-soft)]" loading="lazy" />
+                <img src={img(PHOTOS[20], 800)} alt="Covered front porch at the entrance" className="w-full flex-1 rounded-[18px] object-cover shadow-[var(--shadow-soft)]" loading="lazy" />
               </div>
-              <div className="absolute -bottom-6 -left-6 rounded-2xl border border-border/40 bg-card p-5 shadow-xl">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-nature/10">
-                    <TreePine className="h-5 w-5 text-nature" />
-                  </div>
-                  <div>
-                    <p className="font-sans text-sm font-semibold">Private Forest</p>
-                    <p className="font-sans text-xs text-muted-foreground">35,000 sq ft</p>
-                  </div>
-                </div>
-              </div>
+            </div>
+          </div>
+          <div className="reveal order-1 lg:order-2">
+            <p className="eyebrow">Why guests love it</p>
+            <h2 className="h2 mt-4">
+              Mornings here start <em>on the porch.</em>
+            </h2>
+            <div className="prose-b5 lead mt-7">
+              <p>
+                Take a warm cup from the coffee station out to the screened porch: the trickle of the little garden
+                waterfall, birdsong, and trees on every side. Guests have spotted deer and chipmunks, and heard owls calling at
+                night.
+              </p>
+              <p>
+                Inside, the home is bright and on one level: a big sectional for movie nights, a kitchen stocked for real
+                cooking, three separate bedrooms and two full baths. The French doors open straight onto the porch,
+                which quickly becomes everyone&apos;s living room.
+              </p>
+              <p>
+                And when you want the city, it is close. Grocery stores and restaurants are five to eight minutes away,
+                downtown Greenville and Falls Park about fifteen.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Google Maps / Location Section */}
-      <section className="border-y border-border/50 bg-gradient-to-b from-muted/30 via-muted/10 to-transparent py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm">
-              Location
-            </p>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              Prime Location
+      {/* ── VIDEO ────────────────────────────────────────── */}
+      <section id="tour" className="bg-[var(--cream)] pb-[clamp(72px,10vw,140px)]">
+        <div className="wrap">
+          <div className="reveal mx-auto mb-12 max-w-2xl text-center">
+            <p className="eyebrow">Video tour</p>
+            <h2 className="h2 mt-4">
+              From the front door <em>to the porch.</em>
             </h2>
-            <p className="mt-5 font-sans text-muted-foreground leading-relaxed">
-              Close to everything Greenville has to offer
-            </p>
           </div>
-          <div className="mt-16 overflow-hidden rounded-3xl shadow-2xl border border-border/50">
-            <iframe
-              src="https://maps.google.com/maps?q=34.8526,-82.394&z=13&output=embed"
-              width="100%"
-              height="450"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="B5 Homes location on Google Maps"
-              className="w-full"
-            />
-          </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {nearbyPlaces.map((place) => (
-              <Card
-                key={place.name}
-                className="group border border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:shadow-nature/5"
-              >
-                <CardContent className="flex items-center gap-4 p-5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-nature/8 transition-colors duration-300 group-hover:bg-nature/15">
-                    <place.icon className="h-5 w-5 text-nature" />
-                  </div>
-                  <div>
-                    <p className="font-sans text-sm font-semibold">
-                      {place.name}
-                    </p>
-                    <p className="font-sans text-xs text-muted-foreground">
-                      {place.distance}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+          <div className="reveal mx-auto max-w-5xl">
+            <VideoTour />
           </div>
         </div>
       </section>
 
-      {/* Interior Preview */}
-      <section className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm">
-              Inside the Home
-            </p>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              Comfort in Every Detail
-            </h2>
+      {/* ── REVIEWS ──────────────────────────────────────── */}
+      <section id="reviews" className="section bg-forest-grain grain overflow-hidden">
+        <div className="wrap">
+          <div className="max-w-3xl">
+            <div className="reveal">
+              <p className="eyebrow on-dark">Guest reviews</p>
+              <h2 className="h2 mt-4 text-white">
+                {COMBINED.reviews} reviews. <em className="text-[var(--honey)]">{COMBINED.perfectPct}% perfect scores.</em>
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
+                Since 2020, on two platforms. &ldquo;Perfect&rdquo; means 5 of 5 stars on Airbnb or 10 of 10 on Vrbo; figures as shown
+                on both sites, November 2026.
+              </p>
+            </div>
           </div>
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+          {/* featured quote */}
+          <figure className="reveal mx-auto mt-20 max-w-4xl text-center">
+            <span className="quote-mark block" aria-hidden>“</span>
+            <blockquote className="display mt-2 text-[clamp(1.7rem,3.4vw,2.9rem)] leading-[1.18] text-white">
+              This home was the most immaculate lodging I have seen. Nicely appointed, everything was provided, and the
+              screened porch was a delight!
+            </blockquote>
+            <figcaption className="mt-6 text-white/80">
+              <span className="font-semibold text-white">Linda T.</span> · 7 nights · Vrbo, October 2026
+            </figcaption>
+          </figure>
+
+          <div className="mt-20 grid gap-6 lg:grid-cols-2">
+            <div className="reveal [&>div]:h-full">
+              <PlatformCard r={RATINGS.airbnb} href={BOOKING.airbnbReviews} color="#ffc2c4" />
+            </div>
+            <div className="reveal [&>div]:h-full">
+              <PlatformCard r={RATINGS.vrbo} href={BOOKING.vrboReviews} color="#c3d4ff" />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section className="section bg-[var(--paper)]">
+        <div className="wrap">
+          <div className="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="eyebrow">In their own words</p>
+              <h2 className="h2 mt-4">
+                What guests wrote after they left.
+              </h2>
+              <p className="lead mt-4">Newest first. Filter by what matters to you. Quotes are verbatim; some are shortened.</p>
+            </div>
+            <div className="flex gap-3">
+              <a href={BOOKING.airbnbReviews} target="_blank" rel="noopener" className="link-arrow">All Airbnb reviews</a>
+              <a href={BOOKING.vrboReviews} target="_blank" rel="noopener" className="link-arrow">All Vrbo reviews</a>
+            </div>
+          </div>
+          <ReviewWall />
+        </div>
+      </section>
+
+
+      {/* ── LOCATION ─────────────────────────────────────── */}
+      <section className="section">
+        <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+          <div className="reveal">
+            <p className="eyebrow">Location</p>
+            <h2 className="h2 mt-4">
+              Owls out back. <em>Trader Joe&apos;s five minutes away.</em>
+            </h2>
+            <p className="lead mt-6">
+              The home sits at the end of a peaceful street in east Greenville and backs onto trees. Woodruff Road, the
+              area&apos;s main shopping and dining street, is around the corner.
+            </p>
+            <ul className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+              {NEAR.map((n) => (
+                <li key={n.place} className="flex items-center justify-between gap-4 py-3.5">
+                  <span className="flex items-center gap-3">
+                    <MapPin className="h-4 w-4 shrink-0 text-[var(--brick)]" aria-hidden />
+                    {n.place}
+                  </span>
+                  <span className="shrink-0 font-semibold tabular">{n.time}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-[var(--muted)]">Approximate drive times without traffic; allow extra time on Woodruff Road at rush hour.</p>
+          </div>
+          <div className="grid grid-cols-2 content-start gap-3 sm:gap-5">
             {[
-              { src: "/images/interior/living-room.webp", alt: "Spacious living room with sectional sofa and fireplace", label: "Living Room" },
-              { src: "/images/interior/kitchen-dining.webp", alt: "Open-concept kitchen and dining area", label: "Kitchen & Dining" },
-              { src: "/images/rooms/master-bedroom.webp", alt: "Master bedroom with queen bed and premium linens", label: "Master Bedroom" },
-              { src: "/images/rooms/guest-bedroom.webp", alt: "Guest bedroom with queen bed and yellow accents", label: "Guest Bedroom" },
-              { src: "/images/interior/porch-seating.webp", alt: "Screened porch with comfortable seating area", label: "Screened Porch" },
-              { src: "/images/exterior/front.webp", alt: "Front view of brick ranch home surrounded by trees", label: "Exterior" },
-            ].map((img) => (
-              <div
-                key={img.label}
-                className="group relative aspect-[4/3] overflow-hidden rounded-2xl"
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                <p className="absolute bottom-4 left-4 font-sans text-sm font-medium text-white">
-                  {img.label}
-                </p>
-              </div>
+              { href: "/neighborhood", t: "The neighborhood", s: "Groceries, shops & restaurants on Woodruff Road", src: img(PHOTOS[4], 800) },
+              { href: "/greenville", t: "Greenville & events", s: "Falls Park, Main Street & what's on in 2027", src: "/images/area/liberty-bridge-dxr-800.webp" },
+              { href: "/things-to-do", t: "Things to do", s: "Waterfalls, mountain trails & day trips", src: "/images/area/caesars-head-800.webp" },
+              { href: "/the-house", t: "The house", s: `All ${GALLERY.length} photos, room by room`, src: img(PHOTOS[1], 800) },
+            ].map((c) => (
+              <Link key={c.href} href={c.href} className="reveal group relative block aspect-[3/4] overflow-hidden rounded-[20px] text-white no-underline shadow-[var(--shadow-soft)] sm:aspect-[4/5]">
+                <img src={c.src} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                  <span className="display block text-xl sm:text-2xl">{c.t}</span>
+                  <span className="mt-1 hidden text-sm text-white/85 sm:block">{c.s}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--honey)]">
+                    Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </span>
+              </Link>
             ))}
+            <div id="work" className="col-span-2 scroll-mt-28 rounded-[18px] border border-[var(--line)] bg-white p-6">
+              <p className="font-semibold">Staying for work?</p>
+              <ul className="mt-3 space-y-2 text-[0.95rem] text-[var(--muted)]">
+                <li>· 100+ Mbps Wi-Fi; desk, monitor and office chair in the living area</li>
+                <li>· Patewood Medical Campus and Pelham Road offices about 10 minutes away</li>
+                <li>· Two weeks in January 2027: $1,719 on Vrbo, all fees and the weekly discount included</li>
+                <li>· Washer, dryer and a full kitchen; receipts and invoices from Airbnb or Vrbo</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Guest Reviews */}
-      <section className="border-y border-border/50 bg-gradient-to-b from-muted/30 via-muted/10 to-transparent py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-warm">
-              Guest Experiences
-            </p>
-            <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl lg:text-5xl">
-              What Our Guests Say
+      {/* ── AVAILABILITY ─────────────────────────────────── */}
+      <section id="availability" className="section bg-[var(--cream)]">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+          <div className="reveal order-2 lg:order-1">
+            <p className="eyebrow max-lg:hidden">Availability</p>
+            <h2 className="h2 mt-4 max-lg:hidden">
+              Which nights are you thinking?
             </h2>
-            <p className="mt-5 font-sans text-muted-foreground leading-relaxed">
-              Consistently top-rated across both major booking platforms
+            <p className="lead mt-6 max-lg:hidden">
+              Choose check-in and check-out here, and we hand you to Airbnb or Vrbo with your dates already filled in. Same
+              home, same hosts. Use the platform you trust.
             </p>
-          </div>
-
-          {/* Platform Rating Overview */}
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {/* Airbnb Ratings */}
-            <Card className="group relative overflow-hidden border-0 bg-gradient-to-b from-card to-muted/10 transition-all duration-500 hover:shadow-xl hover:shadow-[#FF5A5F]/5">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF5A5F] to-[#FF385C]" />
-              <CardContent className="p-7 lg:p-8">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF5A5F]/10">
-                      <AirbnbLogo className="h-6 w-6 text-[#FF5A5F]" />
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-lg font-bold">Airbnb</h3>
-                      <p className="text-xs text-muted-foreground">103+ reviews</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-center gap-1.5">
-                      <Star className="h-5 w-5 fill-[#FF5A5F] text-[#FF5A5F]" />
-                      <span className="font-serif text-2xl font-bold">4.86</span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground">out of 5</p>
-                  </div>
-                </div>
-
-                {/* Badges */}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5A5F]/8 px-3 py-1 text-xs font-medium text-[#FF5A5F]">
-                    <Shield className="h-3 w-3" />
-                    Superhost
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5A5F]/8 px-3 py-1 text-xs font-medium text-[#FF5A5F]">
-                    <Heart className="h-3 w-3" />
-                    Guest Favorite
-                  </span>
-                </div>
-
-                {/* Category Ratings */}
-                <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
-                  {[
-                    { label: "Check-in", score: "5.0" },
-                    { label: "Communication", score: "5.0" },
-                    { label: "Accuracy", score: "4.9" },
-                    { label: "Location", score: "4.9" },
-                    { label: "Cleanliness", score: "4.8" },
-                    { label: "Value", score: "4.8" },
-                  ].map((cat) => (
-                    <div key={cat.label} className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-muted-foreground">{cat.label}</span>
-                      <div className="flex items-center gap-1.5">
-                        <div className="h-1.5 w-16 rounded-full bg-muted overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[#FF5A5F]"
-                            style={{ width: `${(parseFloat(cat.score) / 5) * 100}%` }}
-                          />
-                        </div>
-                        <span className="text-xs font-semibold w-6 text-right">{cat.score}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* VRBO Ratings */}
-            <Card className="group relative overflow-hidden border-0 bg-gradient-to-b from-card to-muted/10 transition-all duration-500 hover:shadow-xl hover:shadow-[#3B5FC0]/5">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#3B5FC0] to-[#2B4FA0]" />
-              <CardContent className="p-7 lg:p-8">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3B5FC0]/10">
-                      <VrboLogo className="h-7 w-7 text-[#3B5FC0]" />
-                    </div>
-                    <div>
-                      <h3 className="font-serif text-lg font-bold">VRBO</h3>
-                      <p className="text-xs text-muted-foreground">104 verified reviews</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-center gap-1.5">
-                      <Star className="h-5 w-5 fill-[#3B5FC0] text-[#3B5FC0]" />
-                      <span className="font-serif text-2xl font-bold">9.8</span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground">out of 10</p>
-                  </div>
-                </div>
-
-                {/* Badges */}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B5FC0]/8 px-3 py-1 text-xs font-medium text-[#3B5FC0]">
-                    <Award className="h-3 w-3" />
-                    Loved by Guests
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3B5FC0]/8 px-3 py-1 text-xs font-medium text-[#3B5FC0]">
-                    <TrendingUp className="h-3 w-3" />
-                    Top 10% in Area
-                  </span>
-                </div>
-
-                {/* Category Ratings */}
-                <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5">
-                  {[
-                    { label: "Listing Accuracy", score: "10.0" },
-                    { label: "Check-in", score: "9.8" },
-                    { label: "Communication", score: "9.8" },
-                    { label: "Location", score: "9.8" },
-                    { label: "Cleanliness", score: "9.6" },
-                    { label: "Overall", score: "9.8" },
-                  ].map((cat) => (
-                    <div key={cat.label} className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-muted-foreground">{cat.label}</span>
-                      <div className="flex items-center gap-1.5">
-                        <div className="h-1.5 w-16 rounded-full bg-muted overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[#3B5FC0]"
-                            style={{ width: `${(parseFloat(cat.score) / 10) * 100}%` }}
-                          />
-                        </div>
-                        <span className="text-xs font-semibold w-6 text-right">{cat.score}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Review Cards — Airbnb */}
-          <div className="mt-14">
-            <div className="flex items-center gap-2 mb-6">
-              <AirbnbLogo className="h-4 w-4 text-[#FF5A5F]" />
-              <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                Airbnb Reviews
-              </h3>
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {airbnbReviews.map((review) => (
-                <Card
-                  key={review.name}
-                  className="group border border-border/50 bg-card transition-all duration-500 hover:shadow-xl hover:shadow-nature/5"
-                >
-                  <CardContent className="p-7">
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: review.rating }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-3.5 w-3.5 fill-[#FF5A5F] text-[#FF5A5F]"
-                        />
-                      ))}
-                    </div>
-                    <p className="mt-4 font-sans text-[15px] leading-relaxed text-muted-foreground">
-                      {review.excerpt}
-                    </p>
-                    <div className="mt-6 flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-full bg-[#FF5A5F]/10 flex items-center justify-center">
-                        <span className="font-serif text-sm font-bold text-[#FF5A5F]">
-                          {review.name[0]}
-                        </span>
-                      </div>
-                      <div>
-                        <p className="font-sans text-sm font-semibold">
-                          {review.name}
-                        </p>
-                        <p className="font-sans text-xs text-muted-foreground">
-                          {review.location} &middot; {review.date}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+            <div className="mt-10 max-lg:mt-0">
+              <PriceInfo />
             </div>
           </div>
-
-          {/* Review Cards — VRBO */}
-          <div className="mt-10">
-            <div className="flex items-center gap-2 mb-6">
-              <VrboLogo className="h-4 w-4 text-[#3B5FC0]" />
-              <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                VRBO Reviews
-              </h3>
+          <div className="reveal order-1 lg:order-2">
+            <div className="mb-6 lg:hidden">
+              <p className="eyebrow">Availability</p>
+              <h2 className="h2 mt-4">Which nights are you thinking?</h2>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {vrboReviews.map((review) => (
-                <Card
-                  key={review.name}
-                  className="group border border-border/50 bg-card transition-all duration-500 hover:shadow-xl hover:shadow-nature/5"
-                >
-                  <CardContent className="p-7">
-                    <div className="flex items-center gap-1.5">
-                      <Star className="h-3.5 w-3.5 fill-[#3B5FC0] text-[#3B5FC0]" />
-                      <span className="text-sm font-semibold text-[#3B5FC0]">{review.rating}/10</span>
-                      <span className="text-xs text-muted-foreground">Excellent</span>
-                    </div>
-                    <p className="mt-4 font-sans text-[15px] leading-relaxed text-muted-foreground">
-                      {review.excerpt}
-                    </p>
-                    <div className="mt-6 flex items-center gap-3">
-                      <div className="h-9 w-9 rounded-full bg-[#3B5FC0]/10 flex items-center justify-center">
-                        <span className="font-serif text-sm font-bold text-[#3B5FC0]">
-                          {review.name[0]}
-                        </span>
-                      </div>
-                      <div>
-                        <p className="font-sans text-sm font-semibold">
-                          {review.name}
-                        </p>
-                        <p className="font-sans text-xs text-muted-foreground">
-                          {review.location} &middot; {review.date}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+            <AvailabilityCalendar />
+            <div className="card mt-6 p-6">
+              <div className="flex items-center gap-4">
+                <span className="display grid h-14 w-14 shrink-0 place-items-center whitespace-nowrap rounded-full bg-[var(--forest)] text-base text-white" aria-hidden>
+                  D<span className="text-[var(--honey)]">&</span>L
+                </span>
+                <div>
+                  <p className="font-semibold">Your hosts: {HOST.name} & {HOST.coHost}</p>
+                  <p className="text-sm text-[var(--muted)]">Superhost · {HOST.years} years hosting · {HOST.coHost} manages the home locally</p>
+                </div>
+              </div>
+              <ul className="mt-5 space-y-2.5 text-sm">
+                <li className="flex items-center gap-3"><Clock className="h-4 w-4 text-[var(--brick)]" aria-hidden /> On Airbnb: responds {HOST.responseTime}, 100% response rate</li>
+                <li className="flex items-center gap-3"><MessageCircle className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Communication rated 5.0 / 5</li>
+                <li className="flex items-center gap-3"><Coffee className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Local guidebook with our favorite spots</li>
+                <li className="flex items-center gap-3"><Trees className="h-4 w-4 text-[var(--brick)]" aria-hidden /> Quiet hours 10 PM – 8 AM</li>
+              </ul>
+              <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Longer stay at B5 Home")}`} className="link-arrow mt-5 text-sm">
+                Staying a month or more? Email us; we set it up on Airbnb or Vrbo
+              </a>
             </div>
-          </div>
-
-          {/* CTA Buttons for Both Platforms */}
-          <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
-              href="https://www.airbnb.de/h/b5homes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A5F] px-6 py-3 font-sans font-medium text-white transition-all duration-300 hover:bg-[#E04E52] hover:shadow-lg hover:shadow-[#FF5A5F]/20"
-            >
-              <AirbnbLogo className="h-4 w-4" />
-              All Reviews on Airbnb
-              <ExternalLink className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.vrbo.com/2120967"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3B5FC0] px-6 py-3 font-sans font-medium text-white transition-all duration-300 hover:bg-[#2E4FA0] hover:shadow-lg hover:shadow-[#3B5FC0]/20"
-            >
-              <VrboLogo className="h-4 w-4" />
-              All Reviews on VRBO
-              <ExternalLink className="h-4 w-4" />
-            </a>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="relative overflow-hidden py-28 lg:py-36">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-nature/90" />
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_60%_40%_at_30%_50%,oklch(0.72_0.12_85),transparent)]" />
+      {/* ── FAQ ──────────────────────────────────────────── */}
+      <section className="section">
+        <div className="wrap-narrow">
+          <div className="reveal text-center">
+            <p className="eyebrow">Good to know</p>
+            <h2 className="h2 mt-4">Before you book</h2>
+          </div>
+          <div className="reveal mt-12">
+            <Faq pick={[1, 3, 2]} />
+            <p className="mt-6 text-center">
+              <Link href="/book#faq" className="link-arrow">
+                More answers <ArrowRight className="h-4 w-4" />
+              </Link>
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div className="relative mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">
-            Start Planning
-          </p>
-          <h2 className="mt-4 font-serif text-3xl font-bold text-primary-foreground sm:text-4xl lg:text-5xl">
-            Ready for Your
-            <br />
-            Greenville Getaway?
+      {/* ── FINAL CTA ────────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden py-28 text-white md:py-40">
+        <img {...responsive(img(PHOTOS[21], 1600))} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 -z-10 bg-[rgba(15,26,20,.62)]" />
+        <div className="wrap-narrow text-center">
+          <h2 className="display reveal text-[clamp(2.4rem,5.5vw,4.6rem)] text-balance">
+            Want this porch <em>for a weekend?</em>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl font-sans text-primary-foreground/80 leading-relaxed">
-            Book your stay today and experience the perfect blend of nature and
-            comfort in beautiful Greenville, South Carolina.
-          </p>
-          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <LinkButton
-              href="/booking"
-              size="lg"
-              className="cursor-pointer bg-white text-primary hover:bg-white/90 hover:shadow-lg px-10 rounded-xl transition-all duration-300 font-sans font-semibold"
-            >
-              Check Availability
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </LinkButton>
-            <a
-              href="/contact"
-              className="inline-flex items-center justify-center h-9 gap-1.5 px-10 rounded-xl border-2 border-white/60 text-white font-sans font-medium text-sm transition-all duration-300 hover:bg-white/15 hover:border-white"
-            >
-              Contact Us
-            </a>
+          <div className="reveal mx-auto mt-10 grid max-w-md grid-cols-2 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center">
+            <Link href="/book" className="btn btn-primary col-span-2">
+              Check availability <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a href={BOOKING.airbnb} target="_blank" rel="noopener" className="btn btn-light">Airbnb</a>
+            <a href={BOOKING.vrbo} target="_blank" rel="noopener" className="btn btn-light">Vrbo</a>
           </div>
         </div>
       </section>
